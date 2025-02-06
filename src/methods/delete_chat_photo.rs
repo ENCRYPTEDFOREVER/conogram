@@ -1,64 +1,16 @@
-
-
-
+use conogram_derives::Request;
 use serde::Serialize;
 
-use crate::{
-    api::Api, entities::misc::chat_id::ChatId,  impl_into_future,
-    request::RequestT,
-};
+use crate::entities::misc::chat_id::ChatId;
 
-#[derive(Debug, Clone, Serialize)]
-
+/// Use this method to delete a chat photo. Photos can't be changed for private chats. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns *True* on success.
+///
+/// API Reference: [link](https://core.telegram.org/bots/api/#deletechatphoto)
+#[derive(Debug, Clone, Serialize, Request)]
+#[conogram(result = bool)]
 pub struct DeleteChatPhotoParams {
+    /// Unique identifier for the target chat or username of the target channel (in the format `@channelusername`)
     pub chat_id: ChatId,
-}
-
-impl_into_future!(DeleteChatPhotoRequest<'a>);
-
-///Use this method to delete a chat photo. Photos can't be changed for private chats. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns *True* on success.
-#[derive(Clone)]
-pub struct DeleteChatPhotoRequest<'a> {
-    api: &'a Api,
-    params: DeleteChatPhotoParams,
-}
-
-impl RequestT for DeleteChatPhotoRequest<'_> {
-    type ParamsType = DeleteChatPhotoParams;
-    type ReturnType = bool;
-    fn get_name() -> &'static str {
-        "deleteChatPhoto"
-    }
-    fn get_api_ref(&self) -> &Api {
-        self.api
-    }
-    fn get_params_ref(&self) -> &Self::ParamsType {
-        &self.params
-    }
-}
-impl<'a> DeleteChatPhotoRequest<'a> {
-    pub fn new(api: &'a Api, chat_id: impl Into<ChatId>) -> Self {
-        Self {
-            api,
-            params: DeleteChatPhotoParams {
-                chat_id: chat_id.into(),
-            },
-        }
-    }
-
-    ///Unique identifier for the target chat or username of the target channel (in the format `@channelusername`)
-    #[must_use]
-    pub fn chat_id(mut self, chat_id: impl Into<ChatId>) -> Self {
-        self.params.chat_id = chat_id.into();
-        self
-    }
-}
-
-impl Api {
-    ///Use this method to delete a chat photo. Photos can't be changed for private chats. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns *True* on success.
-    pub fn delete_chat_photo(&self, chat_id: impl Into<ChatId>) -> DeleteChatPhotoRequest {
-        DeleteChatPhotoRequest::new(self, chat_id)
-    }
 }
 
 // Divider: all content below this line will be preserved after code regen
