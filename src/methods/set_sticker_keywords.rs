@@ -10,7 +10,7 @@ pub struct SetStickerKeywordsParams {
     /// File identifier of the sticker
     pub sticker: String,
 
-    /// A JSON-serialized list of 0-20 search keywords for the sticker with total length of up to 64 characters
+    /// A JSON-serialized list of 0-20 search keywords for the sticker with a total length of up to 64 characters
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub keywords: Vec<String>,
 }

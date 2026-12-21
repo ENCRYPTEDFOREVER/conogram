@@ -19,7 +19,7 @@ pub struct SendRichMessageDraftParams {
     /// Unique identifier of the message draft; must be non-zero. Changes to drafts with the same identifier are animated. Otherwise, the draft is replaced without animation.
     pub draft_id: i64,
 
-    /// The partial message to be streamed. Direct upload of new files and explicit upload of files by a URL isn't supported.
+    /// The partial message to be streamed. Direct upload of new files and explicit upload of files by a URL aren't supported.
     pub rich_message: InputRichMessage,
 
     /// Pass *True* to show the user a button to stop further drafts. The bot will receive an [Update](https://core.telegram.org/bots/api/#update) “stopped\_message\_generation” if the user presses the button.

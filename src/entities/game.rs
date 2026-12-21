@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::entities::{animation::Animation, message_entity::MessageEntity, photo_size::PhotoSize};
 
-/// This object represents a game. Use BotFather to create and edit games, their short names will act as unique identifiers.
+/// This object represents a game. Use BotFather to create and edit games; their short names will act as unique identifiers.
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#game)
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]

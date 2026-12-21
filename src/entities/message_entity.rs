@@ -17,7 +17,7 @@ pub struct MessageEntity {
     /// Length of the entity in [UTF-16 code units](https://core.telegram.org/api/entities#entity-length)
     pub length: i64,
 
-    /// *Optional*. For “text\_link” only, URL that will be opened after user taps on the text
+    /// *Optional*. For “text\_link” only, URL that will be opened after the user taps on the text
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
 

@@ -24,6 +24,7 @@ pub mod bot_command_scope_chat_administrators;
 pub mod bot_command_scope_chat_member;
 pub mod bot_command_scope_default;
 pub mod bot_description;
+pub mod bot_full_info;
 pub mod bot_name;
 pub mod bot_short_description;
 pub mod bot_subscription_updated;

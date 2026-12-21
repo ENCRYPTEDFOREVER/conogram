@@ -57,7 +57,7 @@ pub struct SendPollParams {
     #[serde(skip_serializing_if = "is_false")]
     pub allows_multiple_answers: bool,
 
-    /// Pass *True* if the poll allows to change chosen answer options, defaults to *False* for quizzes and to *True* for regular polls
+    /// Pass *True* if the poll allows changing the chosen answer options, defaults to *False* for quizzes and to *True* for regular polls
     #[serde(skip_serializing_if = "is_false")]
     pub allows_revoting: bool,
 

@@ -21,7 +21,7 @@ use crate::entities::{
 /// API Reference: [link](https://core.telegram.org/bots/api/#update)
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct Update {
-    /// The update's unique identifier. Update identifiers start from a certain positive number and increase sequentially. This identifier becomes especially handy if you're using [webhooks](https://core.telegram.org/bots/api/#setwebhook), since it allows you to ignore repeated updates or to restore the correct update sequence, should they get out of order. If there are no new updates for at least a week, then identifier of the next update will be chosen randomly instead of sequentially.
+    /// The update's unique identifier. Update identifiers start from a certain positive number and increase sequentially. This identifier becomes especially handy if you're using [webhooks](https://core.telegram.org/bots/api/#setwebhook), since it allows you to ignore repeated updates or to restore the correct update sequence, should they get out of order. If there are no new updates for at least a week, then the identifier of the next update will be chosen randomly instead of sequentially.
     pub update_id: i64,
 
     /// *Optional*. New incoming message of any kind - text, photo, sticker, etc.
@@ -64,7 +64,7 @@ pub struct Update {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub message_reaction: Option<MessageReactionUpdated>,
 
-    /// *Optional*. Reactions to a message with anonymous reactions were changed. The bot must be an administrator in the chat and must explicitly specify `"message_reaction_count"` in the list of *allowed\_updates* to receive these updates. The updates are grouped and can be sent with delay up to a few minutes.
+    /// *Optional*. Reactions to a message with anonymous reactions were changed. The bot must be an administrator in the chat and must explicitly specify `"message_reaction_count"` in the list of *allowed\_updates* to receive these updates. The updates are grouped and can be sent with a delay of up to a few minutes.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub message_reaction_count: Option<MessageReactionCountUpdated>,
 
@@ -72,7 +72,7 @@ pub struct Update {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub inline_query: Option<InlineQuery>,
 
-    /// *Optional*. The result of an [inline](https://core.telegram.org/bots/api/#inline-mode) query that was chosen by a user and sent to their chat partner. Please see our documentation on the [feedback collecting](https://core.telegram.org/bots/inline#collecting-feedback) for details on how to enable these updates for your bot.
+    /// *Optional*. The result of an [inline](https://core.telegram.org/bots/api/#inline-mode) query that was chosen by a user and sent to their chat partner. Please see our documentation on the [feedback collecting](https://core.telegram.org/bots/inline#collecting-feedback) for details on how to enable these updates for your bot. The updates can also be enabled using the parameter *inline\_feedback\_share\_denominator* of the method [setMySettings](https://core.telegram.org/bots/api/#setmysettings).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chosen_inline_result: Option<ChosenInlineResult>,
 
@@ -100,7 +100,7 @@ pub struct Update {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub purchased_paid_media: Option<PaidMediaPurchased>,
 
-    /// *Optional*. New poll state. Bots receive only updates about manually stopped polls and polls, which are sent by the bot.
+    /// *Optional*. New poll state. Bots receive only updates about manually stopped polls and polls which are sent by the bot.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub poll: Option<Poll>,
 
@@ -128,7 +128,7 @@ pub struct Update {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub removed_chat_boost: Option<ChatBoostRemoved>,
 
-    /// *Optional*. A new bot was created to be managed by the bot, or token or owner of a managed bot was changed
+    /// *Optional*. A new bot was created to be managed by the bot, or the token or owner of a managed bot was changed
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub managed_bot: Option<ManagedBotUpdated>,
 

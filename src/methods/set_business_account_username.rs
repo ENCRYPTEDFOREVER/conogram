@@ -1,7 +1,7 @@
 use conogram_derives::Request;
 use serde::Serialize;
 
-/// Changes the username of a managed business account. Requires the *can\_change\_username* business bot right. Returns *True* on success.
+/// Changes the username of a managed business account. Requires the *can\_edit\_username* business bot right. Returns *True* on success.
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#setbusinessaccountusername)
 #[derive(Debug, Clone, Serialize, Request)]

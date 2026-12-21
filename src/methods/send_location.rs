@@ -12,7 +12,7 @@ use crate::{
     utils::deserialize_utils::is_false,
 };
 
-/// Use this method to send point on the map. On success, the sent [Message](https://core.telegram.org/bots/api/#message) is returned.
+/// Use this method to send a point on the map. On success, the sent [Message](https://core.telegram.org/bots/api/#message) is returned.
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#sendlocation)
 #[derive(Debug, Clone, Serialize, Request)]

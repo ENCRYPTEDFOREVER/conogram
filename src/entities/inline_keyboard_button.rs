@@ -65,7 +65,7 @@ pub struct InlineKeyboardButton {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub callback_game: Option<CallbackGame>,
 
-    /// *Optional*. Specify *True*, to send a [Pay button](https://core.telegram.org/bots/api/#payments). Substrings “⭐” and “XTR” in the buttons's text will be replaced with a Telegram Star icon.
+    /// *Optional*. Specify *True* to send a [Pay button](https://core.telegram.org/bots/api/#payments). Substrings “⭐” and “XTR” in the button's text will be replaced with a Telegram Star icon.
     ///
     /// **NOTE:** This type of button **must** always be the first button in the first row and can only be used in invoice messages.
     #[serde(default, skip_serializing_if = "is_false")]

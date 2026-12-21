@@ -15,7 +15,7 @@ pub struct StoryAreaTypeSuggestedReaction {
     #[serde(default, skip_serializing_if = "is_false")]
     pub is_dark: bool,
 
-    /// *Optional*. Pass *True* if reaction area corner is flipped
+    /// *Optional*. Pass *True* if the reaction area corner is flipped
     #[serde(default, skip_serializing_if = "is_false")]
     pub is_flipped: bool,
 }

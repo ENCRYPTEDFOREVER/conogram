@@ -17,7 +17,7 @@ pub struct GetUpdatesParams {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
 
-    /// Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive, short polling should be used for testing purposes only.
+    /// Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive; short polling should be used for testing purposes only.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub timeout: Option<i64>,
 

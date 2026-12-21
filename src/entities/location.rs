@@ -19,7 +19,7 @@ pub struct Location {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub live_period: Option<i64>,
 
-    /// *Optional*. The direction in which user is moving, in degrees; 1-360. For active live locations only.
+    /// *Optional*. The direction in which the user is moving, in degrees; 1-360. For active live locations only.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub heading: Option<i64>,
 

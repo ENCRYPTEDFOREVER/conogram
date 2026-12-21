@@ -45,14 +45,14 @@ pub struct SendLivePhotoParams {
     /// Live photo video to send. The video must be no longer than 10 seconds and must not exceed 10 MB in size. Pass a file\_id as String to send a video that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. [More information on Sending Files »](https://core.telegram.org/bots/api/#sending-files). Sending live photos by a URL is currently unsupported.
     pub live_photo: InputFile,
 
-    /// The static photo to send. Pass a file\_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. [More information on Sending Files »](https://core.telegram.org/bots/api/#sending-files). Sending live photos by a URL is currently unsupported.
+    /// The static photo to send. Pass a file\_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new photo using multipart/form-data. [More information on Sending Files »](https://core.telegram.org/bots/api/#sending-files). Sending live photos by a URL is currently unsupported.
     pub photo: InputFile,
 
-    /// Video caption (may also be used when resending videos by *file\_id*), 0-1024 characters after entities parsing
+    /// Live photo caption (may also be used when resending live photos by *file\_id*), 0-1024 characters after entities parsing
     #[serde(skip_serializing_if = "Option::is_none")]
     pub caption: Option<String>,
 
-    /// Mode for parsing entities in the video caption. See [formatting options](https://core.telegram.org/bots/api/#formatting-options) for more details.
+    /// Mode for parsing entities in the live photo caption. See [formatting options](https://core.telegram.org/bots/api/#formatting-options) for more details.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parse_mode: Option<String>,
 
@@ -64,7 +64,7 @@ pub struct SendLivePhotoParams {
     #[serde(skip_serializing_if = "is_false")]
     pub show_caption_above_media: bool,
 
-    /// Pass *True* if the video needs to be covered with a spoiler animation
+    /// Pass *True* if the live photo needs to be covered with a spoiler animation
     #[serde(skip_serializing_if = "is_false")]
     pub has_spoiler: bool,
 

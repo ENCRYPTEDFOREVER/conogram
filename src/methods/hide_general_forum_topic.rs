@@ -3,7 +3,7 @@ use serde::Serialize;
 
 use crate::entities::misc::chat_id::ChatId;
 
-/// Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator rights. The topic will be automatically closed if it was open. Returns *True* on success.
+/// Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator right. The topic will be automatically closed if it was open. Returns *True* on success.
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#hidegeneralforumtopic)
 #[derive(Debug, Clone, Serialize, Request)]

@@ -19,7 +19,7 @@ pub struct AnswerShippingQueryParams {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub shipping_options: Vec<ShippingOption>,
 
-    /// Required if *ok* is *False*. Error message in human readable form that explains why it is impossible to complete the order (e.g. “Sorry, delivery to your desired address is unavailable”). Telegram will display this message to the user.
+    /// Required if *ok* is *False*. Error message in human-readable form that explains why it is impossible to complete the order (e.g. “Sorry, delivery to your desired address is unavailable”). Telegram will display this message to the user.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub error_message: Option<String>,
 }

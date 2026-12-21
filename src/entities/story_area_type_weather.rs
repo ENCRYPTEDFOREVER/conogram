@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename = "weather", tag = "type")]
 pub struct StoryAreaTypeWeather {
-    /// Temperature, in degree Celsius
+    /// Temperature, in degrees Celsius
     pub temperature: f64,
 
     /// Emoji representing the weather

@@ -26,7 +26,7 @@ pub struct ChatInviteLink {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
 
-    /// *Optional*. Point in time (Unix timestamp) when the link will expire or has been expired
+    /// *Optional*. Point in time (Unix timestamp) when the link will expire or has expired
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub expire_date: Option<i64>,
 

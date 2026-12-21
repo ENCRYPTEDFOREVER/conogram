@@ -36,7 +36,7 @@ pub struct EditEphemeralMessageCaptionParams {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub caption_entities: Vec<MessageEntity>,
 
-    /// Pass *True* if the caption must be shown above the message media. Supported only for animation, photo and video messages.
+    /// Pass *True* if the caption must be shown above the message media. Supported only for animation, live photo, photo and video messages.
     #[serde(skip_serializing_if = "is_false")]
     pub show_caption_above_media: bool,
 

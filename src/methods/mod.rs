@@ -166,6 +166,7 @@ pub mod set_my_default_administrator_rights;
 pub mod set_my_description;
 pub mod set_my_name;
 pub mod set_my_profile_photo;
+pub mod set_my_settings;
 pub mod set_my_short_description;
 pub mod set_passport_data_errors;
 pub mod set_sticker_emoji_list;

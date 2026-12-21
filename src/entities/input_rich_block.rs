@@ -110,7 +110,7 @@ pub enum InputRichBlock {
     #[serde(rename = "blockquote")]
     BlockQuotation(InputRichBlockBlockQuotation),
 
-    /// A block quotation, corresponding to the HTML tag `<blockquote>` with custom attribute `"expandable"`.
+    /// A block quotation, corresponding to the HTML tag `<blockquote>` with the custom attribute `"expandable"`.
     ///
     /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblockexpandableblockquotation)
     #[serde(rename = "expandable_blockquote")]
@@ -194,7 +194,7 @@ pub enum InputRichBlock {
     #[serde(rename = "voice_note")]
     VoiceNote(InputRichBlockVoiceNote),
 
-    /// A block with a “Thinking…” placeholder, corresponding to the custom HTML tag `<tg-thinking>`. The block may be used only in [sendRichMessageDraft](https://core.telegram.org/bots/api/#sendrichmessagedraft), therefore it can't be received in messages. See [https://t.me/addemoji/AIActions](https://t.me/addemoji/AIActions) for examples of custom emoji that are recommended for usage in the block.
+    /// A block with a “Thinking…” placeholder, corresponding to the custom HTML tag `<tg-thinking>`. The block may be used only in [sendRichMessageDraft](https://core.telegram.org/bots/api/#sendrichmessagedraft); therefore, it can't be received in messages. See [https://t.me/addemoji/AIActions](https://t.me/addemoji/AIActions) for examples of custom emoji that are recommended for usage in the block.
     ///
     /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblockthinking)
     #[serde(rename = "thinking")]
@@ -395,6 +395,7 @@ impl InputRichBlock {
             match self {
                 Self::List(v) => v.form(form).await,
                 Self::BlockQuotation(v) => v.form(form).await,
+                Self::ExpandableBlockQuotation(v) => v.form(form).await,
                 Self::Collage(v) => v.form(form).await,
                 Self::Slideshow(v) => v.form(form).await,
                 Self::Details(v) => v.form(form).await,
@@ -506,11 +507,11 @@ impl InputRichBlock {
     ///
     /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblockexpandableblockquotation)
     pub fn expandable_blockquotation(
-        text: impl Into<RichText>,
+        blocks: impl IntoIterator<Item = impl Into<Self>>,
         credit: Option<impl Into<RichText>>,
     ) -> Self {
         InputRichBlockExpandableBlockQuotation {
-            text: Box::new(text.into()),
+            blocks: blocks.into_iter().map(Into::into).collect(),
             credit: credit.map(Into::into).map(Box::new),
         }
         .into()

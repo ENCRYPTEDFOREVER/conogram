@@ -5,7 +5,7 @@ use crate::entities::{
     inline_keyboard_markup::InlineKeyboardMarkup, message::Message, misc::chat_id::ChatId,
 };
 
-/// Use this method to stop updating a live location message before *live\_period* expires. On success, if the message is not an inline message, the edited [Message](https://core.telegram.org/bots/api/#message) is returned, otherwise *True* is returned.
+/// Use this method to stop updating a live location message before *live\_period* expires. On success, if the message is not an inline message, the edited [Message](https://core.telegram.org/bots/api/#message) is returned; otherwise, *True* is returned.
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#stopmessagelivelocation)
 #[derive(Debug, Clone, Serialize, Request)]

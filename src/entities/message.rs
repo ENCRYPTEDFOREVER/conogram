@@ -315,7 +315,7 @@ pub struct Message {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub new_chat_title: Option<String>,
 
-    /// *Optional*. A chat photo was change to this value
+    /// *Optional*. A chat photo was changed to this value
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub new_chat_photo: Vec<PhotoSize>,
 
@@ -327,11 +327,11 @@ pub struct Message {
     #[serde(default, skip_serializing_if = "is_false")]
     pub group_chat_created: bool,
 
-    /// *Optional*. Service message: the supergroup has been created. This field can't be received in a message coming through updates, because bot can't be a member of a supergroup when it is created. It can only be found in reply\_to\_message if someone replies to a very first message in a directly created supergroup.
+    /// *Optional*. Service message: the supergroup has been created. This field can't be received in a message coming through updates, because a bot can't be a member of a supergroup when it is created. It can only be found in reply\_to\_message if someone replies to the very first message in a directly created supergroup.
     #[serde(default, skip_serializing_if = "is_false")]
     pub supergroup_chat_created: bool,
 
-    /// *Optional*. Service message: the channel has been created. This field can't be received in a message coming through updates, because bot can't be a member of a channel when it is created. It can only be found in reply\_to\_message if someone replies to a very first message in a channel.
+    /// *Optional*. Service message: the channel has been created. This field can't be received in a message coming through updates, because a bot can't be a member of a channel when it is created. It can only be found in reply\_to\_message if someone replies to the very first message in a channel.
     #[serde(default, skip_serializing_if = "is_false")]
     pub channel_chat_created: bool,
 
@@ -339,11 +339,11 @@ pub struct Message {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub message_auto_delete_timer_changed: Option<MessageAutoDeleteTimerChanged>,
 
-    /// *Optional*. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+    /// *Optional*. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub migrate_to_chat_id: Option<i64>,
 
-    /// *Optional*. The supergroup has been migrated from a group with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+    /// *Optional*. The supergroup has been migrated from a group with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub migrate_from_chat_id: Option<i64>,
 
@@ -387,7 +387,7 @@ pub struct Message {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub connected_website: Option<String>,
 
-    /// *Optional*. Service message: the user allowed the bot to write messages after adding it to the attachment or side menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method [requestWriteAccess](https://core.telegram.org/bots/webapps#initializing-mini-apps)
+    /// *Optional*. Service message: the user allowed the bot to write messages after adding it to the attachment or side menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method [requestWriteAccess](https://core.telegram.org/bots/webapps#initializing-mini-apps), or the user was invited to the private chat with the bot by the owner of the bot
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub write_access_allowed: Option<WriteAccessAllowed>,
 

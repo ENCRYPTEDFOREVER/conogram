@@ -12,7 +12,7 @@ use crate::{
 #[derive(Debug, Clone, Serialize, Request)]
 #[conogram(result = ChatAdministratorRights)]
 pub struct GetMyDefaultAdministratorRightsParams {
-    /// Pass *True* to get default administrator rights of the bot in channels. Otherwise, default administrator rights of the bot for groups and supergroups will be returned.
+    /// Pass *True* to get the default administrator rights of the bot in channels. Otherwise, the default administrator rights of the bot for groups and supergroups will be returned.
     #[serde(skip_serializing_if = "is_false")]
     pub for_channels: bool,
 }

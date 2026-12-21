@@ -12,7 +12,7 @@ use crate::entities::{
 #[derive(Debug, Clone, Serialize, Request)]
 #[conogram(result = Message)]
 pub struct EditMessageChecklistParams {
-    /// Unique identifier of the business connection on behalf of which the message will be sent
+    /// Unique identifier of the business connection on behalf of which the message to be edited was sent
     pub business_connection_id: String,
 
     /// Unique identifier for the target chat or username of the target bot in the format `@username`

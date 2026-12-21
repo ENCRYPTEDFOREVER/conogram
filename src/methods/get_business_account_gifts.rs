@@ -44,7 +44,7 @@ pub struct GetBusinessAccountGiftsParams {
     #[serde(skip_serializing_if = "is_false")]
     pub sort_by_price: bool,
 
-    /// Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+    /// Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
     #[serde(skip_serializing_if = "Option::is_none")]
     pub offset: Option<String>,
 

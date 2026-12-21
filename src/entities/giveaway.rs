@@ -13,7 +13,7 @@ pub struct Giveaway {
     /// Point in time (Unix timestamp) when winners of the giveaway will be selected
     pub winners_selection_date: i64,
 
-    /// The number of users which are supposed to be selected as winners of the giveaway
+    /// The number of users who are supposed to be selected as winners of the giveaway
     pub winner_count: i64,
 
     /// *Optional*. *True*, if only users who join the chats after the giveaway started should be eligible to win
@@ -24,7 +24,7 @@ pub struct Giveaway {
     #[serde(default, skip_serializing_if = "is_false")]
     pub has_public_winners: bool,
 
-    /// *Optional*. Description of additional giveaway prize
+    /// *Optional*. Description of an additional giveaway prize
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub prize_description: Option<String>,
 
