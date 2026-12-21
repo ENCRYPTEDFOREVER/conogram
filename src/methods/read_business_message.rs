@@ -1,7 +1,7 @@
 use conogram_derives::Request;
 use serde::Serialize;
 
-/// Marks incoming message as read on behalf of a business account. Requires the *can\_read\_messages* business bot right. Returns *True* on success.
+/// Marks an incoming message as read on behalf of a business account. Requires the *can\_read\_messages* business bot right. Returns *True* on success.
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#readbusinessmessage)
 #[derive(Debug, Clone, Serialize, Request)]

@@ -49,7 +49,7 @@ pub struct GiveawayWinners {
     #[serde(default, skip_serializing_if = "is_false")]
     pub was_refunded: bool,
 
-    /// *Optional*. Description of additional giveaway prize
+    /// *Optional*. Description of an additional giveaway prize
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub prize_description: Option<String>,
 }

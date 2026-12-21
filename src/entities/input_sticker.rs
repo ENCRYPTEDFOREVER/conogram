@@ -23,7 +23,7 @@ pub struct InputSticker {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub mask_position: Option<MaskPosition>,
 
-    /// *Optional*. List of 0-20 search keywords for the sticker with total length of up to 64 characters. For “regular” and “custom\_emoji” stickers only.
+    /// *Optional*. List of 0-20 search keywords for the sticker with a total length of up to 64 characters. For “regular” and “custom\_emoji” stickers only.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub keywords: Vec<String>,
 }

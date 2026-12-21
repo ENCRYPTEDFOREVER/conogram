@@ -34,7 +34,7 @@ pub struct KeyboardButton {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub request_chat: Option<KeyboardButtonRequestChat>,
 
-    /// *Optional*. If specified, pressing the button will ask the user to create and share a bot that will be managed by the current bot. Available for bots that enabled management of other bots in the [@BotFather](https://t.me/BotFather) Mini App. Available in private chats only.
+    /// *Optional*. If specified, pressing the button will ask the user to create and share a bot that will be managed by the current bot. Available for bots that enabled management of other bots in the [@BotFather](https://t.me/BotFather) Mini App or using the parameter *can\_manage\_bots* of the method [setMySettings](https://core.telegram.org/bots/api/#setmysettings). Available in private chats only.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub request_managed_bot: Option<KeyboardButtonRequestManagedBot>,
 

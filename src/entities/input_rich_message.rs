@@ -14,11 +14,11 @@ pub struct InputRichMessage {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub blocks: Vec<InputRichBlock>,
 
-    /// *Optional*. Content of the rich message to send described using HTML formatting. See [rich message formatting options](https://core.telegram.org/bots/api/#rich-message-formatting-options) for more details. Use *media* field to specify the media used in the message.
+    /// *Optional*. Content of the rich message to send described using HTML formatting. See [rich message formatting options](https://core.telegram.org/bots/api/#rich-message-formatting-options) for more details. Use the *media* field to specify the media used in the message.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub html: Option<String>,
 
-    /// *Optional*. Content of the rich message to send described using Markdown formatting. See [rich message formatting options](https://core.telegram.org/bots/api/#rich-message-formatting-options) for more details. Use *media* field to specify the media used in the message.
+    /// *Optional*. Content of the rich message to send described using Markdown formatting. See [rich message formatting options](https://core.telegram.org/bots/api/#rich-message-formatting-options) for more details. Use the *media* field to specify the media used in the message.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub markdown: Option<String>,
 

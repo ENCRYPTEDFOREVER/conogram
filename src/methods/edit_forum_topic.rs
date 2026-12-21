@@ -3,7 +3,7 @@ use serde::Serialize;
 
 use crate::entities::misc::chat_id::ChatId;
 
-/// Use this method to edit name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator rights, unless it is the creator of the topic. Returns *True* on success.
+/// Use this method to edit the name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator right, unless it is the creator of the topic. Returns *True* on success.
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#editforumtopic)
 #[derive(Debug, Clone, Serialize, Request)]

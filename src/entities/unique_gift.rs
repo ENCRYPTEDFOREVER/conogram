@@ -34,7 +34,7 @@ pub struct UniqueGift {
     /// Backdrop of the gift
     pub backdrop: UniqueGiftBackdrop,
 
-    /// *Optional*. *True*, if the original regular gift was exclusively purchaseable by Telegram Premium subscribers
+    /// *Optional*. *True*, if the original regular gift was exclusively purchasable by Telegram Premium subscribers
     #[serde(default, skip_serializing_if = "is_false")]
     pub is_premium: bool,
 

@@ -13,7 +13,7 @@ pub struct ApproveSuggestedPostParams {
     /// Identifier of a suggested post message to approve
     pub message_id: i64,
 
-    /// Point in time (Unix timestamp) when the post is expected to be published; omit if the date has already been specified when the suggested post was created. If specified, then the date must be not more than 2678400 seconds (30 days) in the future.
+    /// Point in time (Unix timestamp) when the post is expected to be published; omit if the date has already been specified when the suggested post was created. If specified, then the date must not be more than 2678400 seconds (30 days) in the future.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub send_date: Option<i64>,
 }

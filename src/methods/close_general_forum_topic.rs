@@ -3,7 +3,7 @@ use serde::Serialize;
 
 use crate::entities::misc::chat_id::ChatId;
 
-/// Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator rights. Returns *True* on success.
+/// Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can\_manage\_topics* administrator right. Returns *True* on success.
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#closegeneralforumtopic)
 #[derive(Debug, Clone, Serialize, Request)]

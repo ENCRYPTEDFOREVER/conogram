@@ -9,7 +9,7 @@ use crate::{
     utils::deserialize_utils::is_false,
 };
 
-/// Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api/#message) is returned, otherwise *True* is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
+/// Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api/#message) is returned; otherwise, *True* is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#editmessagecaption)
 #[derive(Debug, Clone, Serialize, Request)]
@@ -43,7 +43,7 @@ pub struct EditMessageCaptionParams {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub caption_entities: Vec<MessageEntity>,
 
-    /// Pass *True* if the caption must be shown above the message media. Supported only for animation, photo and video messages.
+    /// Pass *True* if the caption must be shown above the message media. Supported only for animation, live photo, paid media, photo, video and widget messages.
     #[serde(skip_serializing_if = "is_false")]
     pub show_caption_above_media: bool,
 

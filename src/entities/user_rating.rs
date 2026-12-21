@@ -1,11 +1,11 @@
 use serde::{Deserialize, Serialize};
 
-/// This object describes the rating of a user based on their Telegram Star spendings.
+/// This object describes the rating of a user based on their Telegram Star spending.
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#userrating)
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct UserRating {
-    /// Current level of the user, indicating their reliability when purchasing digital goods and services. A higher level suggests a more trustworthy customer; a negative level is likely reason for concern.
+    /// Current level of the user, indicating their reliability when purchasing digital goods and services. A higher level suggests a more trustworthy customer; a negative level is likely a reason for concern.
     pub level: i64,
 
     /// Numerical value of the user's rating; the higher the rating, the better

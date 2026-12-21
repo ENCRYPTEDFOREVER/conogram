@@ -6,7 +6,7 @@ use crate::{
     utils::deserialize_utils::is_false,
 };
 
-/// Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the *can\_restrict\_members* administrator rights. Returns *True* on success.
+/// Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the *can\_restrict\_members* administrator right. Returns *True* on success.
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#setchatpermissions)
 #[derive(Debug, Clone, Serialize, Request)]

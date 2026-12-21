@@ -39,7 +39,7 @@ pub struct PromoteChatMemberParams {
     #[serde(skip_serializing_if = "is_false")]
     pub can_promote_members: bool,
 
-    /// Pass *True* if the administrator can change chat title, photo and other settings
+    /// Pass *True* if the administrator can change the chat title, photo and other settings
     #[serde(skip_serializing_if = "is_false")]
     pub can_change_info: bool,
 

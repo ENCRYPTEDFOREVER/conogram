@@ -15,7 +15,7 @@ pub struct BanChatMemberParams {
     /// Unique identifier of the target user
     pub user_id: i64,
 
-    /// Date when the user will be unbanned; Unix time. If user is banned for more than 366 days or less than 30 seconds from the current time they are considered to be banned forever. Applied for supergroups and channels only.
+    /// Date when the user will be unbanned; Unix time. If the user is banned for more than 366 days or less than 30 seconds from the current time, they are considered to be banned forever. Applied for supergroups and channels only.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub until_date: Option<i64>,
 

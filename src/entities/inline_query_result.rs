@@ -61,7 +61,7 @@ pub enum InlineQueryResult {
     #[serde(rename = "document")]
     CachedDocument(InlineQueryResultCachedDocument),
 
-    /// Represents a link to an animated GIF file stored on the Telegram servers. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use *input\_message\_content* to send a message with specified content instead of the animation.
+    /// Represents a link to an animated GIF file stored on the Telegram servers. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use *input\_message\_content* to send a message with the specified content instead of the animation.
     ///
     /// API Reference: [link](https://core.telegram.org/bots/api/#inlinequeryresultcachedgif)
     #[serde(rename = "gif")]
@@ -127,7 +127,7 @@ pub enum InlineQueryResult {
     #[serde(rename = "document")]
     Document(InlineQueryResultDocument),
 
-    /// Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with optional caption. Alternatively, you can use *input\_message\_content* to send a message with the specified content instead of the animation.
+    /// Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use *input\_message\_content* to send a message with the specified content instead of the animation.
     ///
     /// API Reference: [link](https://core.telegram.org/bots/api/#inlinequeryresultgif)
     #[serde(rename = "gif")]
@@ -139,13 +139,13 @@ pub enum InlineQueryResult {
     #[serde(rename = "location")]
     Location(InlineQueryResultLocation),
 
-    /// Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with optional caption. Alternatively, you can use *input\_message\_content* to send a message with the specified content instead of the animation.
+    /// Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with an optional caption. Alternatively, you can use *input\_message\_content* to send a message with the specified content instead of the animation.
     ///
     /// API Reference: [link](https://core.telegram.org/bots/api/#inlinequeryresultmpeg4gif)
     #[serde(rename = "mpeg4_gif")]
     Mpeg4Gif(InlineQueryResultMpeg4Gif),
 
-    /// Represents a link to a photo. By default, this photo will be sent by the user with optional caption. Alternatively, you can use *input\_message\_content* to send a message with the specified content instead of the photo.
+    /// Represents a link to a photo. By default, this photo will be sent by the user with an optional caption. Alternatively, you can use *input\_message\_content* to send a message with the specified content instead of the photo.
     ///
     /// API Reference: [link](https://core.telegram.org/bots/api/#inlinequeryresultphoto)
     #[serde(rename = "photo")]
@@ -165,7 +165,7 @@ pub enum InlineQueryResult {
     #[serde(rename = "video")]
     Video(InlineQueryResultVideo),
 
-    /// Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use *input\_message\_content* to send a message with the specified content instead of the the voice message.
+    /// Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use *input\_message\_content* to send a message with the specified content instead of the voice message.
     ///
     /// API Reference: [link](https://core.telegram.org/bots/api/#inlinequeryresultvoice)
     #[serde(rename = "voice")]

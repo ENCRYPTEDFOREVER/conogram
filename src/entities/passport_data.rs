@@ -10,7 +10,7 @@ use crate::entities::{
 /// API Reference: [link](https://core.telegram.org/bots/api/#passportdata)
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PassportData {
-    /// Array with information about documents and other Telegram Passport elements that was shared with the bot
+    /// Array with information shared with the bot about documents and other Telegram Passport elements
     pub data: Vec<EncryptedPassportElement>,
 
     /// Encrypted credentials required to decrypt the data

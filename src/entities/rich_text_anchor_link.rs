@@ -11,7 +11,7 @@ pub struct RichTextAnchorLink {
     /// The link text
     pub text: Box<RichText>,
 
-    /// The name of the anchor. If the name is empty, then the link brings back to the top of the message.
+    /// The name of the anchor. If the name is empty, then the link brings the user back to the top of the message.
     pub anchor_name: String,
 }
 

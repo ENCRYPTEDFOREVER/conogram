@@ -3,7 +3,7 @@ use serde::Serialize;
 
 use crate::{entities::message::Message, utils::deserialize_utils::is_false};
 
-/// Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the [Message](https://core.telegram.org/bots/api/#message) is returned, otherwise *True* is returned. Returns an error, if the new score is not greater than the user's current score in the chat and *force* is *False*.
+/// Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the [Message](https://core.telegram.org/bots/api/#message) is returned; otherwise, *True* is returned. Returns an error if the new score is not greater than the user's current score in the chat and *force* is *False*.
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#setgamescore)
 #[derive(Debug, Clone, Serialize, Request)]

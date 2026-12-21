@@ -10,7 +10,7 @@ pub struct ManagedBotUpdated {
     /// User that created the bot
     pub user: User,
 
-    /// Information about the bot. Token of the bot can be fetched using the method [getManagedBotToken](https://core.telegram.org/bots/api/#getmanagedbottoken).
+    /// Information about the bot. The token of the bot can be fetched using the method [getManagedBotToken](https://core.telegram.org/bots/api/#getmanagedbottoken).
     pub bot: User,
 }
 

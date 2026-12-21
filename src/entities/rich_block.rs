@@ -103,7 +103,7 @@ pub enum RichBlock {
     #[serde(rename = "blockquote")]
     BlockQuotation(RichBlockBlockQuotation),
 
-    /// A block quotation, corresponding to the HTML tag `<blockquote>` with custom attribute `"expandable"`.
+    /// A block quotation, corresponding to the HTML tag `<blockquote>` with the custom attribute `"expandable"`.
     ///
     /// API Reference: [link](https://core.telegram.org/bots/api/#richblockexpandableblockquotation)
     #[serde(rename = "expandable_blockquote")]
@@ -187,7 +187,7 @@ pub enum RichBlock {
     #[serde(rename = "voice_note")]
     VoiceNote(RichBlockVoiceNote),
 
-    /// A block with a “Thinking…” placeholder, corresponding to the custom HTML tag `<tg-thinking>`. The block may be used only in [sendRichMessageDraft](https://core.telegram.org/bots/api/#sendrichmessagedraft), therefore it can't be received in messages. See [https://t.me/addemoji/AIActions](https://t.me/addemoji/AIActions) for examples of custom emoji that are recommended for usage in the block.
+    /// A block with a “Thinking…” placeholder, corresponding to the custom HTML tag `<tg-thinking>`. The block may be used only in [sendRichMessageDraft](https://core.telegram.org/bots/api/#sendrichmessagedraft); therefore, it can't be received in messages. See [https://t.me/addemoji/AIActions](https://t.me/addemoji/AIActions) for examples of custom emoji that are recommended for usage in the block.
     ///
     /// API Reference: [link](https://core.telegram.org/bots/api/#richblockthinking)
     #[serde(rename = "thinking")]

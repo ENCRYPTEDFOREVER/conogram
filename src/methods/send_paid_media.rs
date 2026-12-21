@@ -40,7 +40,7 @@ pub struct SendPaidMediaParams {
     /// A JSON-serialized Array describing the media to be sent; up to 10 items
     pub media: Vec<InputPaidMedia>,
 
-    /// Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user, use it for your internal processes.
+    /// Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user; use it for your internal processes.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub payload: Option<String>,
 

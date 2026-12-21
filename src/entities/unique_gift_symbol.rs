@@ -13,7 +13,7 @@ pub struct UniqueGiftSymbol {
     /// The sticker that represents the unique gift
     pub sticker: Sticker,
 
-    /// The number of unique gifts that receive this model for every 1000 gifts upgraded
+    /// The number of unique gifts that receive this symbol for every 1000 gifts upgraded
     pub rarity_per_mille: i64,
 }
 

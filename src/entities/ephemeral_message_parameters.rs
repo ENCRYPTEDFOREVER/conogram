@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::utils::deserialize_utils::is_false;
 
-///
+/// Describes the parameters of an ephemeral message to be sent.
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#ephemeralmessageparameters)
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]

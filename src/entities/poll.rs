@@ -38,10 +38,10 @@ pub struct Poll {
     /// *True*, if the poll allows multiple answers
     pub allows_multiple_answers: bool,
 
-    /// *True*, if the poll allows to change the chosen answer options
+    /// *True*, if the poll allows changing the chosen answer options
     pub allows_revoting: bool,
 
-    /// *True* if voting is limited to users who have been members of the chat where the poll was originally sent for more than 24 hours
+    /// *True*, if voting is limited to users who have been members of the chat where the poll was originally sent for more than 24 hours
     pub members_only: bool,
 
     /// *Optional*. A list of two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country codes indicating the countries from which users can vote in the poll. The country code “FT” is used for users with anonymous numbers. If omitted, then users from any country can participate in the poll.

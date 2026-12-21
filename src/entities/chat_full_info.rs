@@ -29,7 +29,7 @@ use crate::{
 /// API Reference: [link](https://core.telegram.org/bots/api/#chatfullinfo)
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct ChatFullInfo {
-    /// Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+    /// Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
     pub id: i64,
 
     /// Type of the chat, can be either “private”, “group”, “supergroup” or “channel”
@@ -126,7 +126,7 @@ pub struct ChatFullInfo {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub bio: Option<String>,
 
-    /// *Optional*. *True*, if privacy settings of the other party in the private chat allows to use `tg://user?id=<user_id>` links only in chats with the user
+    /// *Optional*. *True*, if the privacy settings of the other party in the private chat allow using `tg://user?id=<user_id>` links only in chats with the user
     #[serde(default, skip_serializing_if = "is_false")]
     pub has_private_forwards: bool,
 
@@ -205,7 +205,7 @@ pub struct ChatFullInfo {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub custom_emoji_sticker_set_name: Option<String>,
 
-    /// *Optional*. Unique identifier for the linked chat, i.e. the discussion group identifier for a channel and vice versa; for supergroups and channel chats. This identifier may be greater than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is smaller than 52 bits, so a signed 64 bit integer or double-precision float type are safe for storing this identifier.
+    /// *Optional*. Unique identifier for the linked chat, i.e. the discussion group identifier for a channel and vice versa; for supergroups and channel chats. This identifier may be greater than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is smaller than 52 bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub linked_chat_id: Option<i64>,
 
