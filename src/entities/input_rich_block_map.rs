@@ -6,7 +6,6 @@ use crate::entities::{location::Location, rich_block_caption::RichBlockCaption};
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblockmap)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "map", tag = "type")]
 pub struct InputRichBlockMap {
     /// Location of the center of the map
     pub location: Location,

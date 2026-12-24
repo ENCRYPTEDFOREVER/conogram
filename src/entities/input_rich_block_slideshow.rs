@@ -6,7 +6,6 @@ use crate::entities::{input_rich_block::InputRichBlock, rich_block_caption::Rich
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblockslideshow)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "slideshow", tag = "type")]
 pub struct InputRichBlockSlideshow {
     /// Elements of the slideshow
     pub blocks: Vec<InputRichBlock>,

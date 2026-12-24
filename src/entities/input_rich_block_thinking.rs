@@ -6,7 +6,6 @@ use crate::entities::rich_text::RichText;
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblockthinking)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "thinking", tag = "type")]
 pub struct InputRichBlockThinking {
     /// Text of the block. See [https://t.me/addemoji/AIActions](https://t.me/addemoji/AIActions) for examples of custom emoji that are recommended for usage in the block.
     pub text: Box<RichText>,

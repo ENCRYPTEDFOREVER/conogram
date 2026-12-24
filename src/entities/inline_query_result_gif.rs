@@ -12,7 +12,6 @@ use crate::{
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inlinequeryresultgif)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "gif", tag = "type")]
 pub struct InlineQueryResultGif {
     /// Unique identifier for this result, 1-64 bytes
     pub id: String,

@@ -4,7 +4,6 @@ use serde::{Deserialize, Serialize};
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#emojitypeemoji)
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename = "emoji", tag = "type")]
 pub struct EmojiTypeEmoji {
     /// The emoji
     pub emoji: String,

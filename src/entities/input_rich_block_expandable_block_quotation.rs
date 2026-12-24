@@ -6,7 +6,6 @@ use crate::entities::{input_rich_block::InputRichBlock, rich_text::RichText};
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblockexpandableblockquotation)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "expandable_blockquote", tag = "type")]
 pub struct InputRichBlockExpandableBlockQuotation {
     /// Content of the block
     pub blocks: Vec<InputRichBlock>,

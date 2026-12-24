@@ -9,7 +9,6 @@ use crate::{
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblockdetails)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "details", tag = "type")]
 pub struct InputRichBlockDetails {
     /// Always shown summary of the block
     pub summary: Box<RichText>,

@@ -12,7 +12,6 @@ use crate::{
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inlinequeryresultcachedphoto)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "photo", tag = "type")]
 pub struct InlineQueryResultCachedPhoto {
     /// Unique identifier for this result, 1-64 bytes
     pub id: String,

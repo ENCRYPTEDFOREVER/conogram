@@ -6,7 +6,6 @@ use crate::entities::widget_query_wallet::WidgetQueryWallet;
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#widgetquerytypesigndata)
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename = "sign_data", tag = "type")]
 pub struct WidgetQueryTypeSignData {
     /// The wallet that signed the data
     pub wallet: WidgetQueryWallet,

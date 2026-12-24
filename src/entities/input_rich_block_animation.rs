@@ -8,7 +8,6 @@ use crate::entities::{
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblockanimation)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "animation", tag = "type")]
 pub struct InputRichBlockAnimation {
     /// The animation. Caption is ignored.
     pub animation: InputMediaAnimation,

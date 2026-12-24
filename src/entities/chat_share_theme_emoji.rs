@@ -6,7 +6,6 @@ use crate::entities::emoji_type::EmojiType;
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#chatsharethemeemoji)
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename = "emoji", tag = "type")]
 pub struct ChatShareThemeEmoji {
     /// The emoji; 0-6 regular or custom emoji
     pub emojis: Vec<EmojiType>,

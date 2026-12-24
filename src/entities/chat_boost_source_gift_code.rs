@@ -6,7 +6,6 @@ use crate::entities::user::User;
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#chatboostsourcegiftcode)
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename = "gift_code", tag = "source")]
 pub struct ChatBoostSourceGiftCode {
     /// User for whom the gift code was created
     pub user: User,

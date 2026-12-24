@@ -6,7 +6,6 @@ use crate::entities::{document::Document, rich_block_caption::RichBlockCaption};
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#richblockdocument)
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(rename = "document", tag = "type")]
 pub struct RichBlockDocument {
     /// The document
     pub document: Document,

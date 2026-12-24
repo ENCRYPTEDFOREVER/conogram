@@ -6,7 +6,6 @@ use crate::entities::rich_text::RichText;
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblockpullquotation)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "pullquote", tag = "type")]
 pub struct InputRichBlockPullQuotation {
     /// Text of the block
     pub text: Box<RichText>,

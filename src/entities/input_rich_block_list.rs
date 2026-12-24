@@ -6,7 +6,6 @@ use crate::entities::input_rich_block_list_item::InputRichBlockListItem;
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblocklist)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "list", tag = "type")]
 pub struct InputRichBlockList {
     /// Items of the list
     pub items: Vec<InputRichBlockListItem>,

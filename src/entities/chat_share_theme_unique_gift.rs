@@ -6,7 +6,6 @@ use crate::entities::unique_gift::UniqueGift;
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#chatsharethemeuniquegift)
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(rename = "unique_gift", tag = "type")]
 pub struct ChatShareThemeUniqueGift {
     /// The gift
     pub gift: UniqueGift,

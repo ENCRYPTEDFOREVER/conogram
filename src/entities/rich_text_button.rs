@@ -6,7 +6,6 @@ use crate::entities::rich_message_button::RichMessageButton;
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#richtextbutton)
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(rename = "button", tag = "type")]
 pub struct RichTextButton {
     /// The button
     pub button: RichMessageButton,

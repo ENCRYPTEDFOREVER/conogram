@@ -6,7 +6,6 @@ use crate::entities::{input_rich_block::InputRichBlock, rich_block_caption::Rich
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblockcollage)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "collage", tag = "type")]
 pub struct InputRichBlockCollage {
     /// Elements of the collage
     pub blocks: Vec<InputRichBlock>,

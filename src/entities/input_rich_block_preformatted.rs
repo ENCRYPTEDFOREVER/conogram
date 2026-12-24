@@ -6,7 +6,6 @@ use crate::entities::rich_text::RichText;
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblockpreformatted)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "pre", tag = "type")]
 pub struct InputRichBlockPreformatted {
     /// Text of the block
     pub text: Box<RichText>,

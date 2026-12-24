@@ -4,7 +4,6 @@ use serde::Serialize;
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblockmathematicalexpression)
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
-#[serde(rename = "mathematical_expression", tag = "type")]
 pub struct InputRichBlockMathematicalExpression {
     /// The mathematical expression in LaTeX format
     pub expression: String,

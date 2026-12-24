@@ -6,7 +6,6 @@ use crate::entities::widget_query_wallet::WidgetQueryWallet;
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#widgetquerytypesenttransaction)
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename = "sent_transaction", tag = "type")]
 pub struct WidgetQueryTypeSentTransaction {
     /// The wallet from which the transaction was sent
     pub wallet: WidgetQueryWallet,

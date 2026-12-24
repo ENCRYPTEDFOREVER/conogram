@@ -9,7 +9,6 @@ use crate::{
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblocktable)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "table", tag = "type")]
 pub struct InputRichBlockTable {
     /// Cells of the table
     pub cells: Vec<Vec<RichBlockTableCell>>,

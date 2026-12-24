@@ -6,7 +6,6 @@ use crate::entities::{input_media_video::InputMediaVideo, rich_block_caption::Ri
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblockvideo)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "video", tag = "type")]
 pub struct InputRichBlockVideo {
     /// The video. Caption is ignored.
     pub video: InputMediaVideo,

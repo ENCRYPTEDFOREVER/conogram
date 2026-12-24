@@ -8,7 +8,6 @@ use crate::entities::{
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblockvoicenote)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "voice_note", tag = "type")]
 pub struct InputRichBlockVoiceNote {
     /// The voice note. Caption is ignored.
     pub voice_note: InputMediaVoiceNote,

@@ -12,7 +12,6 @@ use crate::{
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inlinequeryresultcachedmpeg4gif)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "mpeg4_gif", tag = "type")]
 pub struct InlineQueryResultCachedMpeg4Gif {
     /// Unique identifier for this result, 1-64 bytes
     pub id: String,

@@ -4,7 +4,6 @@ use serde::Serialize;
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblockanchor)
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
-#[serde(rename = "anchor", tag = "type")]
 pub struct InputRichBlockAnchor {
     /// The name of the anchor
     pub name: String,

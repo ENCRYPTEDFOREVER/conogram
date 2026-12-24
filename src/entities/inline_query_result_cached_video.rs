@@ -12,7 +12,6 @@ use crate::{
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inlinequeryresultcachedvideo)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "video", tag = "type")]
 pub struct InlineQueryResultCachedVideo {
     /// Unique identifier for this result, 1-64 bytes
     pub id: String,

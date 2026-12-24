@@ -6,7 +6,6 @@ use crate::entities::{input_media_photo::InputMediaPhoto, rich_block_caption::Ri
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblockphoto)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "photo", tag = "type")]
 pub struct InputRichBlockPhoto {
     /// The photo. Caption is ignored.
     pub photo: InputMediaPhoto,

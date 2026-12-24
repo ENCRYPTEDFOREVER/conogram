@@ -8,7 +8,6 @@ use crate::entities::{
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblockdocument)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "document", tag = "type")]
 pub struct InputRichBlockDocument {
     /// The document. Caption is ignored.
     pub document: InputMediaDocument,

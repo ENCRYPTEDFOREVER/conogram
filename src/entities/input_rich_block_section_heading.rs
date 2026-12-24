@@ -6,7 +6,6 @@ use crate::entities::rich_text::RichText;
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblocksectionheading)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "heading", tag = "type")]
 pub struct InputRichBlockSectionHeading {
     /// Text of the block
     pub text: Box<RichText>,

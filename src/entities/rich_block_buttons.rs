@@ -8,7 +8,6 @@ use crate::entities::{
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#richblockbuttons)
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
-#[serde(rename = "buttons", tag = "type")]
 pub struct RichBlockButtons {
     /// The buttons
     pub buttons: Vec<RichMessageButton>,

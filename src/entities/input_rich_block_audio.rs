@@ -6,7 +6,6 @@ use crate::entities::{input_media_audio::InputMediaAudio, rich_block_caption::Ri
 ///
 /// API Reference: [link](https://core.telegram.org/bots/api/#inputrichblockaudio)
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
-#[serde(rename = "audio", tag = "type")]
 pub struct InputRichBlockAudio {
     /// The audio. Caption is ignored.
     pub audio: InputMediaAudio,
