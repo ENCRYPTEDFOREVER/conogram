@@ -65,46 +65,44 @@ where
         }
     }
 
-    /// Execute the request, automatically handling flood wait and BadGateway, GatewayTimeout errors
-    fn wrap(&self) -> impl Future<Output = Result<Self::ReturnType, ConogramError>> + Send
+    /// The same as [RequestT::wrap()] except the result is boxed
+    fn wrab(&self) -> impl Future<Output = Box<Result<Self::ReturnType, ConogramError>>> + Send
     where
         for<'a> &'a Self: IntoFuture<Output = Result<Self::ReturnType, ConogramError>>,
         for<'a> <&'a Self as IntoFuture>::IntoFuture: Send,
     {
         async move {
-            let mut result = self.await;
+            let mut result = Box::new(self.await);
 
             let mut wait_for = 1;
 
-            while !match &result {
+            while !match result.as_ref() {
                 Err(err) => {
                     if let ConogramErrorType::ApiError(error) = &*err.type_ {
                         match error {
                             TgApiError::RetryAfter(params) => {
                                 if let Some(params) = params.parameters.as_ref() {
-                                    let retry_after = params.retry_after.unwrap_or_default();
-                                    if retry_after > 0 {
-                                        let mut retry_after = retry_after as u64;
-                                        log::debug!(
-                                            "Got RetryAfter {retry_after}s in {}",
-                                            Self::get_name()
+                                    let mut retry_after =
+                                        params.retry_after.unwrap_or_default().clamp(2, i64::MAX)
+                                            as u64;
+
+                                    log::debug!(
+                                        "[{}]: RetryAfter {retry_after}s",
+                                        Self::get_name()
+                                    );
+
+                                    if retry_after > 600 {
+                                        log::warn!(
+                                            "Unusually high RetryAfter: {retry_after}s, clamping to 600s"
                                         );
-
-                                        if retry_after > 600 {
-                                            log::warn!(
-                                                "Unusually high RetryAfter: {retry_after}s, clamping to 600s"
-                                            );
-                                            retry_after = 600;
-                                        }
-
-                                        self.get_api_ref()
-                                            .register_flood_wait_hit(self, retry_after);
-                                        tokio::time::sleep(Duration::from_secs(retry_after)).await;
-                                    } else {
-                                        log::warn!("RetryAfter is negative: {retry_after}");
+                                        retry_after = 600;
                                     }
 
-                                    result = self.await;
+                                    self.get_api_ref()
+                                        .register_flood_wait_hit(self, retry_after);
+                                    tokio::time::sleep(Duration::from_secs(retry_after)).await;
+
+                                    *result = self.await;
                                     false
                                 } else {
                                     true
@@ -114,7 +112,7 @@ where
                                 wait_for = std::cmp::min(wait_for * 2, 60);
                                 log::debug!("Got gateway error, retrying in {wait_for}s");
                                 tokio::time::sleep(Duration::from_secs(wait_for)).await;
-                                result = self.await;
+                                *result = self.await;
                                 false
                             }
                             _ => true,
@@ -129,6 +127,24 @@ where
 
             result
         }
+    }
+
+    /// Execute the request, automatically handling flood wait and BadGateway, GatewayTimeout errors
+    fn wrap(&self) -> impl Future<Output = Result<Self::ReturnType, ConogramError>> + Send
+    where
+        for<'a> &'a Self: IntoFuture<Output = Result<Self::ReturnType, ConogramError>>,
+        for<'a> <&'a Self as IntoFuture>::IntoFuture: Send,
+    {
+        async move { *self.wrab().await }
+    }
+
+    /// The same as [RequestT::wrap()] except it drops the Ok variant
+    fn wrad(&self) -> impl Future<Output = Result<(), ConogramError>>
+    where
+        for<'a> &'a Self: IntoFuture<Output = Result<Self::ReturnType, ConogramError>>,
+        for<'a> <&'a Self as IntoFuture>::IntoFuture: Send,
+    {
+        async move { self.wrap().await.map(|_| ()) }
     }
 
     /// The same as [RequestT::wrap()] except the request will not be called if there is ongoing flood wait for this request
