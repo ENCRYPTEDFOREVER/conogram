@@ -40,3 +40,14 @@ impl GetFiles for InputMediaVoiceNote {
     }
 }
 // Divider: all content below this line will be preserved after code regen
+
+use crate::entities::voice::Voice;
+
+impl From<Voice> for InputMediaVoiceNote {
+    fn from(voice: Voice) -> Self {
+        Self {
+            media: InputFile::FileId(voice.file_id),
+            ..Default::default()
+        }
+    }
+}

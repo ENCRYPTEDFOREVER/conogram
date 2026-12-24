@@ -66,3 +66,14 @@ impl GetFiles for InputMediaAnimation {
     }
 }
 // Divider: all content below this line will be preserved after code regen
+
+use crate::entities::animation::Animation;
+
+impl From<Animation> for InputMediaAnimation {
+    fn from(animation: Animation) -> Self {
+        Self {
+            media: InputFile::FileId(animation.file_id),
+            ..Default::default()
+        }
+    }
+}

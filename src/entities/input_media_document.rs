@@ -50,3 +50,14 @@ impl GetFiles for InputMediaDocument {
     }
 }
 // Divider: all content below this line will be preserved after code regen
+
+use crate::entities::document::Document;
+
+impl From<Document> for InputMediaDocument {
+    fn from(document: Document) -> Self {
+        Self {
+            media: InputFile::FileId(document.file_id),
+            ..Default::default()
+        }
+    }
+}

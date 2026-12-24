@@ -79,3 +79,14 @@ impl GetFiles for InputMediaVideo {
     }
 }
 // Divider: all content below this line will be preserved after code regen
+
+use crate::entities::video::Video;
+
+impl From<Video> for InputMediaVideo {
+    fn from(video: Video) -> Self {
+        Self {
+            media: InputFile::FileId(video.file_id),
+            ..Default::default()
+        }
+    }
+}

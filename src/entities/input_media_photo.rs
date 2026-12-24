@@ -47,3 +47,14 @@ impl GetFiles for InputMediaPhoto {
     }
 }
 // Divider: all content below this line will be preserved after code regen
+
+use crate::entities::photo_size::PhotoSize;
+
+impl From<PhotoSize> for InputMediaPhoto {
+    fn from(photo: PhotoSize) -> Self {
+        Self {
+            media: InputFile::FileId(photo.file_id),
+            ..Default::default()
+        }
+    }
+}

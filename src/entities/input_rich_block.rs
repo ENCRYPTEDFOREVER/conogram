@@ -363,6 +363,7 @@ use crate::entities::{
     input_rich_block_list_item::InputRichBlockListItem,
     location::Location,
     misc::input_file::GetFiles,
+    rich_block::RichBlock,
     rich_block_caption::RichBlockCaption,
     rich_block_table_cell::{RichBlockTableCell, RichBlockTableCellAlign},
     rich_message_button::RichMessageButton,
@@ -715,5 +716,51 @@ impl InputRichBlock {
             text: Box::new(text.into()),
         }
         .into()
+    }
+}
+
+impl From<RichBlock> for InputRichBlock {
+    fn from(value: RichBlock) -> Self {
+        match value {
+            RichBlock::Paragraph(b) => Self::paragraph(*b.text),
+            RichBlock::SectionHeading(b) => Self::section_heading(*b.text, b.size),
+            RichBlock::Preformatted(b) => Self::preformatted(*b.text, b.language),
+            RichBlock::Footer(b) => Self::footer(*b.text),
+            RichBlock::Divider(_) => Self::divider(),
+            RichBlock::MathematicalExpression(b) => Self::mathematical_expression(b.expression),
+            RichBlock::Anchor(b) => Self::anchor(b.name),
+            RichBlock::List(b) => Self::list(b.items),
+            RichBlock::BlockQuotation(b) => Self::block_quotation(b.blocks, b.credit.map(|c| *c)),
+            RichBlock::ExpandableBlockQuotation(b) => {
+                Self::expandable_blockquotation(b.blocks, b.credit.map(|c| *c))
+            }
+            RichBlock::PullQuotation(b) => Self::pull_quotation(*b.text, b.credit.map(|c| *c)),
+            RichBlock::Collage(b) => Self::collage(b.blocks, b.caption),
+            RichBlock::Slideshow(b) => Self::slideshow(b.blocks, b.caption),
+            RichBlock::Table(b) => Self::table(
+                b.cells,
+                b.caption.map(|c| *c),
+                b.is_bordered,
+                b.is_striped,
+                b.is_compact,
+            ),
+            RichBlock::Details(b) => Self::details(*b.summary, b.blocks, b.is_open),
+            RichBlock::Map(b) => Self::map(b.location, b.zoom, b.width, b.height, b.caption),
+            RichBlock::Buttons(b) => Self::buttons(b.buttons, b.align),
+            RichBlock::Animation(b) => Self::animation(b.animation, b.caption),
+            RichBlock::Audio(b) => Self::audio(b.audio, b.caption),
+            RichBlock::Document(b) => Self::document(b.document, b.caption),
+            RichBlock::Photo(b) => Self::photo(
+                b.photo
+                    .into_iter()
+                    .max_by_key(|p| p.height * p.height)
+                    .unwrap_or_default()
+                    .file_id,
+                b.caption,
+            ),
+            RichBlock::Video(b) => Self::video(b.video, b.caption),
+            RichBlock::VoiceNote(b) => Self::voice_note(b.voice_note, b.caption),
+            RichBlock::Thinking(b) => Self::thinking(*b.text),
+        }
     }
 }

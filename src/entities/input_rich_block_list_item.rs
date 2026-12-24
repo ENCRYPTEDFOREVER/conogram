@@ -32,7 +32,7 @@ pub struct InputRichBlockListItem {
 
 // Divider: all content below this line will be preserved after code regen
 
-use crate::entities::misc::input_file::GetFiles;
+use crate::entities::{misc::input_file::GetFiles, rich_block_list_item::RichBlockListItem};
 
 impl GetFiles for InputRichBlockListItem {
     async fn form(
@@ -44,5 +44,17 @@ impl GetFiles for InputRichBlockListItem {
             form = block.form(form).await?;
         }
         Ok(form)
+    }
+}
+
+impl From<RichBlockListItem> for InputRichBlockListItem {
+    fn from(value: RichBlockListItem) -> Self {
+        Self {
+            blocks: value.blocks.into_iter().map(Into::into).collect(),
+            has_checkbox: value.has_checkbox,
+            is_checked: value.is_checked,
+            value: value.value,
+            type_: value.type_,
+        }
     }
 }

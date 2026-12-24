@@ -55,3 +55,14 @@ impl GetFiles for InputMediaAudio {
     }
 }
 // Divider: all content below this line will be preserved after code regen
+
+use crate::entities::audio::Audio;
+
+impl From<Audio> for InputMediaAudio {
+    fn from(audio: Audio) -> Self {
+        Self {
+            media: InputFile::FileId(audio.file_id),
+            ..Default::default()
+        }
+    }
+}
